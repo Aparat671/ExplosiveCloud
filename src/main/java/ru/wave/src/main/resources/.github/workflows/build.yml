@@ -1,0 +1,28 @@
+name: Build Cloud Plugin
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Забрать код
+        uses: actions/checkout@v4
+
+      - name: Установить JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Сборка
+        run: mvn -B package
+
+      - name: Загрузить jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExplosiveCloud
+          path: target/ExplosiveCloud-1.0.jar
