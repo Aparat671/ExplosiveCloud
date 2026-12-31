@@ -1,0 +1,11 @@
+name: ExplosiveCloud
+version: 1.0
+main: ru.wave.ExplosiveCloudPlugin
+api-version: '1.20'
+commands:
+  cloud:
+    description: Выдача свитка «Взрывное облако»
+    permission: cloud.use
+permissions:
+  cloud.use:
+    default: op
